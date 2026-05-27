@@ -1,38 +1,156 @@
-.App {
-  text-align: center;
+body {
+  background-color: #141414;
+  color: white;
+  font-family: Arial, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+
+button {
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+button:hover {
+  opacity: 0.8;
+}
+
+.details-section {
+  background: #181818;
+  padding: 50px 20px;
+  color: #ccc;
+}
+
+
+/* movies-details css  */
+.details-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* LEFT SIDE */
+.details-left {
+  flex: 2;
+}
+
+.details-left h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.details-left p {
+  color: #ccc;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* RIGHT SIDE (CARD STYLE 🔥) */
+.details-right {
+  flex: 1;
+  background: #202020;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.details-right h3 {
+  margin-bottom: 15px;
+}
+
+/* INFO ROW */
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 5px;
+}
+
+.info-item span {
+  color: #aaa;
+}
+
+.info-item p {
+  color: white;
+  font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .details-container {
+    flex-direction: column;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+
+
+/* watch-list cs  */
+.watchlist-page {
+  padding: 30px;
+  background-color: #141414;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.watchlist-page h1 {
+  margin-bottom: 20px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* GRID LAYOUT */
+.watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.watchlist-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* IMAGE */
+.watchlist-card img {
+  width: 100%;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+/* HOVER EFFECT */
+.watchlist-card:hover img {
+  transform: scale(1.1);
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+/* SHOW OVERLAY */
+.watchlist-card:hover .overlay {
+  opacity: 1;
+}
+
+/* BUTTON */
+.overlay button {
+  background: red;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+/* EMPTY TEXT */
+.watchlist-page p {
+  margin-top: 20px;
+  color: #aaa;
 }
